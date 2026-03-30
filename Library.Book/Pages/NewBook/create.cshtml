@@ -1,0 +1,37 @@
+@page "/books/create"
+@model Library.Book.Pages.NewBook.Create
+
+<div class="card">
+    <div class="card-header">
+        Create a New Book
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">Create a New Book</h5>
+        <form class="row g-3" method="post">
+            <div class="mb-3">
+                <label for="isbn" class="form-label">ISBN</label>
+                <input class="form-control" type="text" id="isbn" name="ISBN" asp-for="ISBN">
+            </div>
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input class="form-control" type="text" id="title" name="Title" asp-for="Title">
+            </div>
+            <div class="mb-3">
+                <label for="author" class="form-label">Author</label>
+                <input class="form-control" type="text" id="author" name="Author" asp-for="Author">
+            </div>
+            <div class="mb-3">
+                <label for="category" class="form-label">Category</label>
+                <input class="form-control" type="text" id="category" name="Category" asp-for="Category">
+            </div>
+            <div class="mb-3">
+                <label for="copies" class="form-label">Copies</label>
+                <input class="form-control" type="number" id="copies" name="Copies" asp-for="Copies">
+            </div>
+            <div class="col-auto">
+               <input type="submit" class="btn btn-primary mb-3" value="Create">
+                <a href="/Books" class="btn btn-secondary mb-3">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

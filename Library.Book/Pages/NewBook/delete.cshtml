@@ -1,0 +1,46 @@
+@page "/books/delete/{id}"
+@model Library.Book.Pages.NewBook.Delete
+
+<div class="card">
+    <div class="card-header">
+        Delete a Book
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">Delete a Book</h5>
+
+        <form method="post">
+            <!-- ✅ Only ONE hidden Id is needed -->
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label class="form-label">ISBN</label>
+                <input class="form-control" type="text" asp-for="ISBN" disabled>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input class="form-control" type="text" asp-for="Title" disabled>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Author</label>
+                <input class="form-control" type="text" asp-for="Author"    disabled>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Category</label>
+                <input class="form-control" type="text" asp-for="Category" disabled>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Copies</label>
+                <input class="form-control" type="number" asp-for="Copies"  >
+            </div>
+
+            <div class="col-auto">
+                 <input type="submit" class="btn btn-danger mb-3" value="delete">
+                <a href="/books" class="btn btn-secondary mb-3">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

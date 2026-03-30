@@ -1,0 +1,176 @@
+@page "/books"
+@using Library.Book.Infrastructure.Models
+@model Library.Book.Pages.NewBook.Index
+
+<h1>Books Index Page</h1>
+
+<div class="input-group mb-3">
+    <a href="/Books/Create" class="btn btn-outline-secondary">
+        <i class="bi bi-plus-circle"></i> Add New Book
+    </a>
+</div>
+
+<div class="input-group mb-3">
+  <input id="keyword" type="text" class="form-control"  
+    placeholder="Search by Title, ISBN, Author, Category"
+    value="@Model.Keyword">
+    
+  <div class="input-group-append">
+    <button class="btn btn-outline-secondary" type="button" onclick="search()">
+        <i class="bi bi-search"></i>
+    </button>
+  </div>
+</div>
+
+<table class="table table-hover">
+ <thead>
+    <tr>
+      <th>#</th>
+
+      <th>ISBN
+        <a href="~/books?sortBy=isbn&sortOrder=desc" class="btn btn-sm btn-light">
+            <i class="bi bi-arrow-down"></i>
+        </a>
+        <a href="~/books?sortBy=isbn&sortOrder=asc" class="btn btn-sm btn-light">
+            <i class="bi bi-arrow-up"></i>
+        </a>
+      </th>
+
+      <th>Title
+        <a href="~/books?sortBy=title&sortOrder=desc" class="btn btn-sm btn-light">
+            <i class="bi bi-arrow-down"></i>
+        </a>
+        <a href="~/books?sortBy=title&sortOrder=asc" class="btn btn-sm btn-light">
+            <i class="bi bi-arrow-up"></i>
+        </a>
+      </th>
+
+      <th>Author
+        <a href="~/books?sortBy=author&sortOrder=desc" class="btn btn-sm btn-light">
+            <i class="bi bi-arrow-down"></i>
+        </a>
+        <a href="~/books?sortBy=author&sortOrder=asc" class="btn btn-sm btn-light">
+            <i class="bi bi-arrow-up"></i>
+        </a>
+      </th>
+
+      <th>Category
+        <a href="~/books?sortBy=category&sortOrder=desc" class="btn btn-sm btn-light">
+            <i class="bi bi-arrow-down"></i>
+        </a>
+        <a href="~/books?sortBy=category&sortOrder=asc" class="btn btn-sm btn-light">
+            <i class="bi bi-arrow-up"></i>
+        </a>
+      </th>
+
+      <th>Copies Available
+        <a href="~/books?sortBy=copiesavailable&sortOrder=desc" class="btn btn-sm btn-light">
+            <i class="bi bi-arrow-down"></i>
+        </a>
+        <a href="~/books?sortBy=copiesavailable&sortOrder=asc" class="btn btn-sm btn-light">
+            <i class="bi bi-arrow-up"></i>
+        </a>
+      </th>
+
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @{
+        int row = ((Model.PageIndex ?? 1) - 1) * (Model.PageSize ?? 5) + 1;
+
+        if (Model.NewBooks.Count > 0)
+        {
+            foreach (var book in Model.NewBooks)
+            {
+                <tr>
+                    <td>@row</td>
+                    <td>@book.ISBN</td>
+                    <td>@book.Title</td>
+                    <td>@book.Author</td>
+                    <td>@book.Category</td>
+                    <td>@book.CopiesAvailable</td>
+                    <td>
+                        <a href="~/books/update/@book.Id" class="btn btn-sm btn-outline-primary">
+                  <i class="bi bi-pencil-square"></i>
+                </a>
+                        <a href="~/books/delete/@book.Id" class="btn btn-sm btn-outline-danger">
+                  <i class="bi bi-trash"></i>
+                </a>                        
+                    </td>
+                </tr>
+
+                row++; 
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center text-muted">
+                    No books found.
+                </td>
+            </tr>
+        }
+    }
+  </tbody>
+</table>
+
+@{
+  if(Model.NewBooks.Count > 0)
+  {
+    <nav>
+      <ul class="pagination">
+
+        <li class="page-item">
+          <a class="page-link" href="~/books?pageSize=@Model.PageSize&pageIndex=1&sortBy=@Model.SortBy&sortOrder=@Model.SortOrder&keyword=@Model.Keyword">
+            First
+          </a>
+        </li>
+
+        @if(Model.PageIndex > 1)
+        {
+            <li class="page-item">
+              <a class="page-link" href="~/books?pageSize=@Model.PageSize&pageIndex=@(Model.PageIndex-1)&sortBy=@Model.SortBy&sortOrder=@Model.SortOrder&keyword=@Model.Keyword">
+                «
+              </a>
+            </li>
+        }
+
+        <li class="page-item active">
+            <span class="page-link">@Model.PageIndex</span>
+        </li>
+
+        @if(Model.PageIndex < Model.TotalPages)
+        {
+            <li class="page-item">
+              <a class="page-link" href="~/books?pageSize=@Model.PageSize&pageIndex=@(Model.PageIndex+1)&sortBy=@Model.SortBy&sortOrder=@Model.SortOrder&keyword=@Model.Keyword">
+                »
+              </a>
+            </li>
+        }
+
+        <li class="page-item">
+          <a class="page-link" href="~/books?pageSize=@Model.PageSize&pageIndex=@Model.TotalPages&sortBy=@Model.SortBy&sortOrder=@Model.SortOrder&keyword=@Model.Keyword">
+            Last
+          </a>
+        </li>
+
+      </ul>
+    </nav>
+  }
+}
+
+<script>
+function search(){
+    window.location.href = `/Books?keyword=${document.getElementById("keyword").value}`;
+}
+
+document.getElementById("keyword")
+.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        search();
+    }
+});
+</script>

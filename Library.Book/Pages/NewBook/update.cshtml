@@ -1,0 +1,46 @@
+@page "/books/update/{id}"
+@model Library.Book.Pages.NewBook.Update
+
+<div class="card">
+    <div class="card-header">
+        Update a Book
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">Update a Book</h5>
+
+        <form method="post">
+            <!-- ✅ Only ONE hidden Id is needed -->
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label class="form-label">ISBN</label>
+                <input class="form-control" type="text" asp-for="ISBN">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input class="form-control" type="text" asp-for="Title">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Author</label>
+                <input class="form-control" type="text" asp-for="Author">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Category</label>
+                <input class="form-control" type="text" asp-for="Category">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Copies</label>
+                <input class="form-control" type="number" asp-for="CopiesAvailable">
+            </div>
+
+            <div class="col-auto">
+                 <input type="submit" class="btn btn-primary mb-3" value="Update">
+                <a href="/books" class="btn btn-secondary mb-3">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
